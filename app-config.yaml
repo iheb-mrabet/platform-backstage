@@ -18,9 +18,10 @@ backend:
   # Used for enabling authentication, secret is shared by all backend plugins
   # See https://backstage.io/docs/auth/service-to-service-auth for
   # information on the format
-  # auth:
-  #   keys:
-  #     - secret: ${BACKEND_SECRET}
+  auth:
+    keys:
+      - secret: development-key-only-12345
+    dangerouslyDisableDefaultAuthPolicy: true
   baseUrl: http://localhost:7007
   listen:
     port: 7007
@@ -104,6 +105,8 @@ catalog:
     pullRequestBranchName: backstage-integration
   rules:
     - allow: [Component, System, API, Resource, Location]
+  experimental:
+    allowUnauthenticatedRead: true
   locations:
     # Local example data, file locations are relative to the backend process, typically `packages/backend`
     - type: file
@@ -121,15 +124,23 @@ catalog:
       rules:
         - allow: [User, Group]
 
-    ## Uncomment these lines to add more example data
-    # - type: url
-    #   target: https://github.com/backstage/backstage/blob/master/packages/catalog-model/examples/all.yaml
+    # --- VOTRE GOLDEN PATH FASTAPI DISTANT ---
+    - type: url
+      target: https://github.com/iheb-mrabet/platform-templates/blob/main/templates/fastapi-service/template.yaml
+      rules:
+        - allow: [Template]
 
-    ## Uncomment these lines to add an example org
-    # - type: url
-    #   target: https://github.com/backstage/backstage/blob/master/packages/catalog-model/examples/acme-corp.yaml
-    #   rules:
-    #     - allow: [User, Group]
+    # Platform organization groups
+    - type: url
+      target: https://github.com/iheb-mrabet/platform-templates/blob/main/org/org.yaml
+      rules:
+        - allow: [Group]
+
+    # Generated Team Beta FastAPI service
+    - type: url
+      target: https://github.com/iheb-mrabet/github.com-owner-iheb-mrabet-repo-team-beta-api/blob/main/catalog-info.yaml
+      rules:
+        - allow: [Component]
 
 kubernetes:
   # see https://backstage.io/docs/features/kubernetes/configuration for kubernetes configuration options
@@ -137,7 +148,7 @@ kubernetes:
 # see https://backstage.io/docs/permissions/getting-started for more on the permission framework
 permission:
   # setting this to `false` will disable permissions
-  enabled: true
+  enabled: false
 
 # see https://backstage.io/docs/ai/mcp-actions for more details
 mcpActions:
